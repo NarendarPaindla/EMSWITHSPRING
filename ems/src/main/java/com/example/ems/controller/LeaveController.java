@@ -5,10 +5,9 @@ import com.example.ems.dto.StatusReq;
 import com.example.ems.model.LeaveRequest;
 import com.example.ems.service.LeaveService;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController @RequestMapping("/api/leaves")
 public class LeaveController {
@@ -23,17 +22,33 @@ public class LeaveController {
     }
 
     @GetMapping("/employee/{employeeId}")
-    public List<LeaveRequest> myLeaves(@PathVariable Long employeeId) { return service.myLeaves(employeeId); }
+    public Page<LeaveRequest> myLeaves(
+            @PathVariable Long employeeId,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size) {
+        return service.myLeavesPaged(employeeId, page, size);
+    }
 
     @GetMapping("/manager/{managerId}")
-    public List<LeaveRequest> teamLeaves(@PathVariable Long managerId){ return service.leavesForManager(managerId); }
+    public Page<LeaveRequest> teamLeaves(
+            @PathVariable Long managerId,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size) {
+        return service.leavesForManagerPaged(managerId, page, size);
+    }
 
     @PatchMapping("/{leaveId}/status")
     public ResponseEntity<LeaveRequest> setStatus(@PathVariable Long leaveId, @Valid @RequestBody StatusReq req){
         return ResponseEntity.ok(service.setStatus(leaveId, req.getStatus()));
     }
 
-    @GetMapping public List<LeaveRequest> all(){ return service.all(); }
+    @GetMapping
+    public Page<LeaveRequest> all(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size){
+        return service.allPaged(page, size);
+    }
+
     @GetMapping("/{id}") public LeaveRequest one(@PathVariable Long id){ return service.byId(id); }
     @DeleteMapping("/{id}") public ResponseEntity<Void> delete(@PathVariable Long id){
         service.delete(id); return ResponseEntity.noContent().build();

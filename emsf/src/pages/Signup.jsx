@@ -11,27 +11,32 @@ export default function Signup(){
 
   const submit = async (e)=>{
     e.preventDefault(); setErr('')
-    try {
-      const u = await signup(form)   // no managerId in signup
-      nav(rolePath(u.role), { replace: true })
-    } catch(e){ setErr(String(e.message || e)) }
+    try { const u = await signup(form); nav(rolePath(u.role), { replace: true }) }
+    catch(e){ setErr(String(e.message || e)) }
   }
 
   return (
-    <div className="card">
-      <h2>Signup</h2>
-      {err && <p style={{color:'crimson'}}>{err}</p>}
-      <form onSubmit={submit} className="row">
-        <div className="col"><label>Full Name</label><input value={form.fullName} onChange={e=>setForm({...form, fullName:e.target.value})} required/></div>
-        <div className="col"><label>Email</label><input type="email" value={form.email} onChange={e=>setForm({...form, email:e.target.value})} required/></div>
-        <div className="col"><label>Password</label><input type="password" value={form.password} onChange={e=>setForm({...form, password:e.target.value})} required/></div>
-        <div className="col"><label>Role</label>
+    <div className="auth-wrap">
+      <div className="auth-card">
+        <h2 className="auth-title">Create your account</h2>
+        <p className="auth-sub">Join EMS and start managing leaves efficiently.</p>
+        {err && <p style={{color:'crimson'}}>{err}</p>}
+        <form onSubmit={submit}>
+          <label>Full Name</label>
+          <input value={form.fullName} onChange={e=>setForm({...form, fullName:e.target.value})} required/>
+          <label style={{marginTop:10}}>Email</label>
+          <input type="email" value={form.email} onChange={e=>setForm({...form, email:e.target.value})} required/>
+          <label style={{marginTop:10}}>Password</label>
+          <input type="password" value={form.password} onChange={e=>setForm({...form, password:e.target.value})} required/>
+          <label style={{marginTop:10}}>Role</label>
           <select value={form.role} onChange={e=>setForm({...form, role:e.target.value})}>
             <option>EMPLOYEE</option><option>MANAGER</option><option>ADMIN</option>
           </select>
-        </div>
-        <div className="col" style={{alignSelf:'end'}}><button className="btn">Create Account</button></div>
-      </form>
+          <div className="auth-footer">
+            <button className="btn" style={{width:'100%'}}>Create Account</button>
+          </div>
+        </form>
+      </div>
     </div>
   )
 }

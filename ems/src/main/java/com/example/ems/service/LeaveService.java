@@ -3,6 +3,8 @@ package com.example.ems.service;
 import com.example.ems.model.*;
 import com.example.ems.repository.LeaveRequestRepository;
 import com.example.ems.repository.UserRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -22,7 +24,6 @@ public class LeaveService {
         if (end.isBefore(start)) throw new IllegalArgumentException("End date cannot be before start date");
         User emp = users.findById(employeeId).orElseThrow();
 
-        // If a manager was chosen in the UI, verify it's actually a MANAGER and assign/update
         if (managerId != null) {
             User mgr = users.findById(managerId).orElseThrow(() -> new IllegalArgumentException("Manager not found"));
             if (mgr.getRole() != Role.MANAGER) throw new IllegalArgumentException("Selected user is not a MANAGER");
@@ -31,7 +32,6 @@ public class LeaveService {
                 users.save(emp);
             }
         } else if (emp.getManagerId() == null) {
-            // If employee has no manager on file and none provided, force selection
             throw new IllegalArgumentException("Please select a manager.");
         }
 
@@ -39,14 +39,27 @@ public class LeaveService {
         return leaves.save(lr);
     }
 
+    // list (non-paged) kept for internal use
     public List<LeaveRequest> myLeaves(Long employeeId){ return leaves.findByEmployee_Id(employeeId); }
     public List<LeaveRequest> leavesForManager(Long managerId){ return leaves.findByEmployee_ManagerId(managerId); }
+    public List<LeaveRequest> all(){ return leaves.findAll(); }
+
+    // paged
+    public Page<LeaveRequest> myLeavesPaged(Long employeeId, int page, int size){
+        return leaves.findByEmployee_Id(employeeId, PageRequest.of(page, size));
+    }
+    public Page<LeaveRequest> leavesForManagerPaged(Long managerId, int page, int size){
+        return leaves.findByEmployee_ManagerId(managerId, PageRequest.of(page, size));
+    }
+    public Page<LeaveRequest> allPaged(int page, int size){
+        return leaves.findAll(PageRequest.of(page, size));
+    }
+
     public LeaveRequest setStatus(Long leaveId, LeaveStatus status){
         LeaveRequest lr = leaves.findById(leaveId).orElseThrow();
         lr.setStatus(status);
         return leaves.save(lr);
     }
-    public List<LeaveRequest> all(){ return leaves.findAll(); }
     public LeaveRequest byId(Long id){ return leaves.findById(id).orElseThrow(); }
     public void delete(Long id){ leaves.deleteById(id); }
 }
