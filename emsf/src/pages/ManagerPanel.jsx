@@ -9,12 +9,10 @@ export default function ManagerPanel(){
   const { user } = useAuth()
   const [tab, setTab] = useState('team')
 
-  // team leaves
   const [teamData, setTeamData] = useState(null)
   const [tPage, setTPage] = useState(0)
   const [tSize, setTSize] = useState(10)
 
-  // my leaves
   const [myData, setMyData] = useState(null)
   const [mPage, setMPage] = useState(0)
   const [mSize, setMSize] = useState(10)
@@ -68,10 +66,21 @@ export default function ManagerPanel(){
       )}
 
       {tab==='apply' && <LeaveForm onCreated={()=>{ setMPage(0); setTPage(0); load() }}/>}
+
       {tab==='people' && (
         <div className="card">
           <h3>My Employees</h3>
-          <ul>{employees.map(e=><li key={e.id}>#{e.id} — {e.fullName} ({e.email})</li>)}</ul>
+          <table className="table">
+            <thead><tr><th>Name</th><th>Email</th></tr></thead>
+            <tbody>
+              {employees.map(e=>(
+                <tr key={e.id}>
+                  <td>{e.fullName}</td>
+                  <td>{e.email}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
           {employees.length===0 && <p>No employees assigned.</p>}
         </div>
       )}
