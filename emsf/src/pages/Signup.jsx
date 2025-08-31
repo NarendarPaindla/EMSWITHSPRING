@@ -6,17 +6,14 @@ import { rolePath } from '../roles'
 export default function Signup(){
   const { signup } = useAuth()
   const nav = useNavigate()
-  const [form, setForm] = useState({ fullName:'', email:'', password:'', role:'EMPLOYEE', managerId:'' })
+  const [form, setForm] = useState({ fullName:'', email:'', password:'', role:'EMPLOYEE' })
   const [err, setErr] = useState('')
 
   const submit = async (e)=>{
     e.preventDefault(); setErr('')
     try {
-      const u = await signup({
-        ...form,
-        managerId: form.managerId ? Number(form.managerId) : null
-      })
-      nav(rolePath(u.role), { replace: true })  // go to role-specific dashboard
+      const u = await signup(form)   // no managerId in signup
+      nav(rolePath(u.role), { replace: true })
     } catch(e){ setErr(String(e.message || e)) }
   }
 
@@ -33,7 +30,6 @@ export default function Signup(){
             <option>EMPLOYEE</option><option>MANAGER</option><option>ADMIN</option>
           </select>
         </div>
-        <div className="col"><label>Manager ID (if EMPLOYEE)</label><input value={form.managerId} onChange={e=>setForm({...form, managerId:e.target.value})} placeholder="e.g. 2"/></div>
         <div className="col" style={{alignSelf:'end'}}><button className="btn">Create Account</button></div>
       </form>
     </div>
