@@ -1,0 +1,20 @@
+:root { --primary:#0d6efd; --muted:#f6f8fa; --text:#222; }
+*{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,Arial;color:var(--text);background:#fff}
+.container{max-width:1050px;margin:0 auto;padding:24px}
+.nav{display:flex;gap:16px;align-items:center;background:var(--muted);padding:12px 24px;border-bottom:1px solid #e5e7eb}
+.nav a{color:var(--text);text-decoration:none;padding:6px 10px;border-radius:8px}
+.nav a.active, .btn{background:var(--primary);color:#fff}
+h1,h2{margin:12px 0}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px;margin:12px 0}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.col{flex:1;min-width:260px}
+label{display:block;margin:6px 0 4px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:10px}
+.btn{border:none;padding:10px 14px;border-radius:10px;cursor:pointer}
+.table{width:100%;border-collapse:collapse}
+.table th,.table td{border:1px solid #e5e7eb;padding:8px}
+.badge{padding:2px 8px;border-radius:999px;font-size:12px}
+.badge.PENDING{background:#fff3cd}
+.badge.APPROVED{background:#d1e7dd}
+.badge.REJECTED{background:#f8d7da}
+.actions button{margin-right:6px}
