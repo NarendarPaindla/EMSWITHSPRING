@@ -1,5 +1,6 @@
 package com.example.ems.controller;
 
+import com.example.ems.model.Role;
 import com.example.ems.model.User;
 import com.example.ems.service.UserService;
 import jakarta.validation.Valid;
@@ -22,4 +23,8 @@ public class UserController {
 
     @GetMapping("/manager/{managerId}/employees")
     public List<User> employeesOfManager(@PathVariable Long managerId){ return users.employeesOfManager(managerId); }
+
+    // NEW: list by role (e.g. MANAGER)
+    @GetMapping("/role/{role}")
+    public List<User> byRole(@PathVariable Role role){ return users.byRole(role); }
 }

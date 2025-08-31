@@ -20,6 +20,7 @@ export const api = {
 
   // users
   listUsers: () => request('/users'),
+  listByRole: (role) => request(`/users/role/${role}`),        // <-- NEW
   getUser: (id) => request(`/users/${id}`),
   createUser: (u) => request('/users', { method:'POST', body:u }),
   updateUser: (id,u) => request(`/users/${id}`, { method:'PUT', body:u }),
@@ -27,7 +28,7 @@ export const api = {
   employeesOfManager: (managerId) => request(`/users/manager/${managerId}/employees`),
 
   // leaves
-  applyLeave: (payload) => request('/leaves', { method:'POST', body: payload }),
+  applyLeave: (payload) => request('/leaves', { method:'POST', body: payload }), // include managerId when present
   myLeaves: (employeeId) => request(`/leaves/employee/${employeeId}`),
   managerLeaves: (managerId) => request(`/leaves/manager/${managerId}`),
   setLeaveStatus: (leaveId, status) => request(`/leaves/${leaveId}/status`, { method:'PATCH', body: { status } }),

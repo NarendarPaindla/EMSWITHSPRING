@@ -1,5 +1,6 @@
 package com.example.ems.service;
 
+import com.example.ems.model.Role;
 import com.example.ems.model.User;
 import com.example.ems.repository.UserRepository;
 import org.springframework.stereotype.Service;
@@ -37,4 +38,5 @@ public class UserService {
         if(!u.getPassword().equals(password)) throw new IllegalArgumentException("Invalid email or password");
         return u;
     }
+     public List<User> byRole(Role role){ return repo.findByRole(role); }
 }
