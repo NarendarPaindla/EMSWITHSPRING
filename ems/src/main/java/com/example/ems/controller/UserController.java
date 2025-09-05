@@ -27,4 +27,10 @@ public class UserController {
     // NEW: list by role (e.g. MANAGER)
     @GetMapping("/role/{role}")
     public List<User> byRole(@PathVariable Role role){ return users.byRole(role); }
+
+    @PatchMapping("/{id}")
+public ResponseEntity<User> updatePartial(@PathVariable Long id, @RequestBody User u) {
+    return ResponseEntity.ok(users.updatePartial(id, u));
+}
+
 }

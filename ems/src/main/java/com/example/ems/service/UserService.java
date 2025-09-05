@@ -42,4 +42,30 @@ public class UserService {
         if(!u.getPassword().equals(password)) throw new IllegalArgumentException("Invalid email or password");
         return u;
     }
+    public User updatePartial(Long id, User incoming) {
+    User u = repo.findById(id).orElseThrow();
+
+    if (incoming.getFullName() != null && !incoming.getFullName().isBlank()) {
+        u.setFullName(incoming.getFullName());
+    }
+    if (incoming.getEmail() != null && !incoming.getEmail().isBlank()) {
+        // check if new email already exists
+        if (repo.existsByEmailIgnoreCase(incoming.getEmail()) && !u.getEmail().equalsIgnoreCase(incoming.getEmail())) {
+            throw new IllegalArgumentException("Email already exists");
+        }
+        u.setEmail(incoming.getEmail());
+    }
+    if (incoming.getPassword() != null && !incoming.getPassword().isBlank()) {
+        u.setPassword(incoming.getPassword());
+    }
+    if (incoming.getRole() != null) {
+        u.setRole(incoming.getRole());
+    }
+    if (incoming.getManagerId() != null) {
+        u.setManagerId(incoming.getManagerId());
+    }
+
+    return repo.save(u);
+}
+
 }
