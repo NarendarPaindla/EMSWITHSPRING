@@ -10,7 +10,7 @@ public class CorsConfig implements WebMvcConfigurer {
     public void addCorsMappings(CorsRegistry registry) {
         // Allow Vite dev server
         registry.addMapping("/**")
-                .allowedOrigins("http://localhost:5173")
+                .allowedOrigins("https://xfi5v1-3000.bytexl.dev/")
                 .allowedMethods("*")
                 .allowedHeaders("*");
     }
